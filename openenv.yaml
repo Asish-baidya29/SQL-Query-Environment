@@ -1,0 +1,56 @@
+name: sql-query-env
+version: "1.0.0"
+description: >
+  A real-world environment for training and evaluating AI agents on SQL query tasks.
+  Agents must write, debug, and optimize SQL queries against a realistic e-commerce
+  database schema. Tasks range from simple SELECT queries to complex multi-table
+  aggregations and performance optimization.
+author: openenv-participant
+tags:
+  - sql
+  - database
+  - code
+  - real-world
+  - data-engineering
+tasks:
+  - id: easy
+    name: Basic SQL Query Writing
+    description: Write correct SQL queries for simple data retrieval tasks
+    difficulty: easy
+  - id: medium
+    name: Multi-table Joins and Aggregations
+    description: Write SQL queries involving joins, GROUP BY, HAVING, and subqueries
+    difficulty: medium
+  - id: hard
+    name: Query Optimization and Debugging
+    description: Debug broken SQL queries and optimize slow queries with proper indexing hints and rewrites
+    difficulty: hard
+action_space:
+  type: object
+  properties:
+    sql_query:
+      type: string
+      description: The SQL query string to execute
+    action_type:
+      type: string
+      enum: [execute, explain, reset_task]
+      description: Type of action to perform
+observation_space:
+  type: object
+  properties:
+    task_id:
+      type: string
+    task_description:
+      type: string
+    schema_info:
+      type: string
+    query_result:
+      type: object
+    error_message:
+      type: string
+    steps_taken:
+      type: integer
+    max_steps:
+      type: integer
+reward_range: [0.0, 1.0]
+episode_max_steps: 10

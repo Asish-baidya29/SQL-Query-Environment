@@ -1,0 +1,9 @@
+pt_model/
+__pycache__/
+*.pyc
+summarizer/
+venv/
+.env/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
